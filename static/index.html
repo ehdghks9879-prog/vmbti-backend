@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050509" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- iOS PWA 풀스크린 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VOCAL MBTI" />
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png" />
+
+  <!-- PWA manifest -->
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icons/icon.svg" />
+
+  <!-- Open Graph / Twitter Card — 공유 시 미리보기 -->
+  <meta property="og:title" content="VOCAL MBTI — 당신의 보컬에서 가장 특별한 한 가지" />
+  <meta property="og:description" content="1~2분 안에 100차원 outlier를 발견합니다. 4축 16타입 보컬 분석." />
+  <meta property="og:image" content="/static/img/og.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <title>VOCAL MBTI · 보컬 4축 16타입 분석</title>
+
+  <!-- 폰트 (preconnect로 최적화) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body>
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <!--  글로벌 백드롭 — 마마무 4컬러 글로우 + 필름 그레인                         -->
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <div class="bg-glow" aria-hidden="true">
+    <div class="glow glow-sol"></div>
+    <div class="glow glow-whein"></div>
+    <div class="glow glow-hwasa"></div>
+    <div class="glow glow-moonbyul"></div>
+  </div>
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <!--  앱 컨테이너 (모바일 퍼스트 — 가운데 정렬, safe-area 적용)             -->
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <main class="app">
+
+    <!-- Top status bar (PWA에서 노치 공간 채움) -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="topbar-dot"></span>
+        <span class="topbar-name">VOCAL MBTI</span>
+      </div>
+      <button class="topbar-info" id="btnInfo" aria-label="시스템 정보">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="8" r="1.1" fill="currentColor"/>
+          <path d="M12 11v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- ───────── SCREEN 0 — 홈/입구 (제로 정보 진입) ───────── -->
+    <section class="screen screen-home" id="screenHome" data-active="true">
+      <div class="hero">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          PUYU CULTURE · v2 통합
+        </div>
+        <h1 class="hero-title">
+          당신의 목소리에<br/>
+          <em>남다른 점</em>이<br/>
+          있는가
+        </h1>
+        <p class="hero-sub">
+          1~2분 안에 100차원으로<br/>
+          가장 특별한 한 가지를 발견합니다
+        </p>
+        <div class="live-wave" aria-hidden="true">
+          <span style="--h:30%;--d:0.0s"></span>
+          <span style="--h:60%;--d:0.1s"></span>
+          <span style="--h:90%;--d:0.2s"></span>
+          <span style="--h:50%;--d:0.3s"></span>
+          <span style="--h:80%;--d:0.4s"></span>
+          <span style="--h:35%;--d:0.5s"></span>
+          <span style="--h:70%;--d:0.6s"></span>
+          <span style="--h:95%;--d:0.7s"></span>
+          <span style="--h:55%;--d:0.8s"></span>
+          <span style="--h:75%;--d:0.9s"></span>
+          <span style="--h:40%;--d:1.0s"></span>
+          <span style="--h:85%;--d:1.1s"></span>
+          <span style="--h:65%;--d:1.2s"></span>
+        </div>
+      </div>
+
+      <!-- 입력 모드 탭 -->
+      <nav class="input-tabs" role="tablist">
+        <button class="input-tab active" data-mode="record" role="tab" aria-selected="true">
+          <span class="tab-icon">🎤</span>
+          <span class="tab-label">바로 녹음</span>
+        </button>
+        <button class="input-tab" data-mode="upload" role="tab" aria-selected="false">
+          <span class="tab-icon">📁</span>
+          <span class="tab-label">파일 업로드</span>
+        </button>
+        <button class="input-tab" data-mode="url" role="tab" aria-selected="false">
+          <span class="tab-icon">🔗</span>
+          <span class="tab-label">URL</span>
+        </button>
+      </nav>
+
+      <!-- 모드별 입력 영역 -->
+      <div class="input-zone">
+        <!-- RECORD 모드 -->
+        <div class="input-panel active" data-panel="record">
+          <div class="recorder">
+            <div class="recorder-visual" id="recorderVisual">
+              <canvas id="recorderCanvas" width="320" height="120" aria-label="실시간 파형"></canvas>
+              <div class="recorder-timer" id="recorderTimer">00:00</div>
+            </div>
+            <button class="record-btn" id="btnRecord" aria-label="녹음 시작">
+              <span class="record-ring"></span>
+              <span class="record-core"></span>
+            </button>
+            <div class="record-hint" id="recordHint">탭하여 30초~2분 후렴구를 녹음하세요</div>
+          </div>
+        </div>
+
+        <!-- UPLOAD 모드 (다중 파일 지원) -->
+        <div class="input-panel" data-panel="upload">
+          <label class="dropzone" for="fileInput">
+            <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.flac,.aac,.ogg" multiple hidden />
+            <div class="dropzone-icon">
+              <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+                <path d="M32 8v36M16 28l16-20 16 20M10 50v6h44v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="dropzone-text">탭하여 음원 파일 선택</div>
+            <div class="dropzone-meta">MP3 · WAV · M4A · FLAC · 1~10개 (각 최대 50MB)</div>
+            <div class="dropzone-hint">💡 동일 인물의 후렴구 3개 이상 권장 (Phase 5 검증)</div>
+          </label>
+          <ul class="file-list" id="fileList" hidden></ul>
+        </div>
+
+        <!-- URL 모드 (다중 URL — 줄바꿈 구분) -->
+        <div class="input-panel" data-panel="url">
+          <div class="url-input-wrap">
+            <textarea
+              id="urlInput"
+              class="url-input url-input-multi"
+              placeholder="https://youtu.be/... (한 줄에 하나씩)&#10;https://youtu.be/...&#10;https://youtu.be/..."
+              rows="4"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+            ></textarea>
+            <div class="url-hint">YouTube · SoundCloud 등 공개 URL · 한 줄에 하나씩 · 1~10개</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA — 분석 시작 -->
+      <button class="cta cta-primary" id="btnAnalyze" disabled>
+        <span class="cta-text">분석 시작</span>
+        <span class="cta-arrow">→</span>
+      </button>
+
+      <!-- 회사 헌법 풋노트 -->
+      <footer class="constitution-note">
+        <strong>회사 헌법</strong> — 종합 점수 없음 · OR 논리 · 양쪽 꼬리 · 상위 0.05%
+      </footer>
+    </section>
+
+    <!-- ───────── SCREEN 1 — 분석 중 (8~12초 애니메이션) ───────── -->
+    <section class="screen screen-analyzing" id="screenAnalyzing">
+      <div class="analyzing-core">
+        <div class="analyzing-orb">
+          <div class="orb-ring r1"></div>
+          <div class="orb-ring r2"></div>
+          <div class="orb-ring r3"></div>
+          <div class="orb-pulse"></div>
+        </div>
+        <div class="analyzing-spectrum" id="analyzingSpectrum">
+          <!-- 32개 막대, JS가 동적 갱신 -->
+        </div>
+        <div class="analyzing-text">
+          <div class="analyzing-step" id="analyzingStep">100차원 스캔 중</div>
+          <div class="analyzing-progress">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <div class="analyzing-quote">"종합 점수 없음. 남다른 점을 찾는 중."</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── SCREEN 2 — 5프레임 결과 ───────── -->
+    <section class="screen screen-result" id="screenResult">
+
+      <!-- 프레임 네비게이션 (5개 도트) -->
+      <nav class="frame-nav" aria-label="결과 프레임">
+        <button class="frame-dot active" data-frame="1" aria-label="프레임 1"></button>
+        <button class="frame-dot" data-frame="2" aria-label="프레임 2"></button>
+        <button class="frame-dot" data-frame="3" aria-label="프레임 3"></button>
+        <button class="frame-dot" data-frame="4" aria-label="프레임 4"></button>
+        <button class="frame-dot" data-frame="5" aria-label="프레임 5"></button>
+      </nav>
+
+      <div class="frames-track" id="framesTrack">
+
+        <!-- Frame 1 — 주의 환기 -->
+        <article class="frame" data-frame="1">
+          <div class="frame-eyebrow">FRAME 01</div>
+          <h2 class="frame-headline" id="frame1Text">분석 중...</h2>
+          <div class="frame-divider"></div>
+          <p class="frame-sub" id="frame1Sub">당신의 보컬 신호를 100차원에서 검토했습니다.</p>
+          <!-- aggregate 모드에서만 표시 -->
+          <div class="reliability-card" id="reliabilityCard" hidden>
+            <div class="reliability-label">분석 신뢰도</div>
+            <div class="reliability-tier" id="reliabilityTier">—</div>
+            <div class="reliability-desc" id="reliabilityDesc">—</div>
+            <div class="reliability-meta">
+              <span><b id="reliabilityN">0</b>개 클립 · 코드 합의 <b id="reliabilityConsensus">0</b>%</span>
+            </div>
+          </div>
+          <button class="frame-next" data-next="2">다음 →</button>
+        </article>
+
+        <!-- Frame 2 — MBTI 코드 -->
+        <article class="frame" data-frame="2">
+          <div class="frame-eyebrow">FRAME 02 · 보컬 코드</div>
+          <div class="code-display" id="codeDisplay">
+            <div class="code-letters" id="codeLetters">
+              <span data-axis="brightness">?</span>
+              <span data-axis="weight">?</span>
+              <span data-axis="direction">?</span>
+              <span data-axis="style">?</span>
+            </div>
+            <div class="code-percentile" id="codePercentile">—</div>
+          </div>
+          <p class="frame-sub" id="frame2Sub">분석 중...</p>
+          <!-- 4축 미니 게이지 -->
+          <div class="axis-gauges" id="axisGauges">
+            <div class="axis-gauge" data-axis="brightness">
+              <div class="axis-label"><span>Dark</span><span>Bright</span></div>
+              <div class="axis-bar"><div class="axis-fill" style="--v:50%"></div><div class="axis-mark" style="--p:50%"></div></div>
+            </div>
+            <div class="axis-gauge" data-axis="weight">
+              <div class="axis-label"><span>Warm</span><span>Dry</span></div>
+              <div class="axis-bar"><div class="axis-fill" style="--v:50%"></div><div class="axis-mark" style="--p:50%"></div></div>
+            </div>
+            <div class="axis-gauge" data-axis="direction">
+              <div class="axis-label"><span>Inward</span><span>Outward</span></div>
+              <div class="axis-bar"><div class="axis-fill" style="--v:50%"></div><div class="axis-mark" style="--p:50%"></div></div>
+            </div>
+            <div class="axis-gauge" data-axis="style">
+              <div class="axis-label"><span>Subtle</span><span>Peak</span></div>
+              <div class="axis-bar"><div class="axis-fill" style="--v:50%"></div><div class="axis-mark" style="--p:50%"></div></div>
+            </div>
+          </div>
+          <button class="frame-next" data-next="3">다음 →</button>
+        </article>
+
+        <!-- Frame 3 — 희소성 -->
+        <article class="frame" data-frame="3">
+          <div class="frame-eyebrow">FRAME 03 · 고유성</div>
+          <div class="uniqueness-meter" id="uniquenessMeter">
+            <svg viewBox="0 0 200 120" class="meter-svg">
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="14" stroke-linecap="round"/>
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#metergrad)" stroke-width="14" stroke-linecap="round"
+                    stroke-dasharray="251" stroke-dashoffset="251" id="meterArc"/>
+              <defs>
+                <linearGradient id="metergrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#5b8def"/>
+                  <stop offset="50%" stop-color="#2a9d8f"/>
+                  <stop offset="100%" stop-color="#9b5de5"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="meter-value">
+              <div class="meter-number" id="meterNumber">—</div>
+              <div class="meter-tier" id="meterTier">분석 중</div>
+            </div>
+          </div>
+          <p class="frame-sub" id="frame3Sub">분석 중...</p>
+          <div class="outlier-tags" id="outlierTags"></div>
+          <button class="frame-next" data-next="4">다음 →</button>
+        </article>
+
+        <!-- Frame 4 — 셀럽 매칭 -->
+        <article class="frame" data-frame="4">
+          <div class="frame-eyebrow">FRAME 04 · K-POP 보컬 매칭</div>
+          <p class="frame-sub" id="frame4Sub">분석 중...</p>
+          <div class="celeb-list" id="celebList"></div>
+          <div class="celeb-disclaimer">
+            매칭 = 닮음 정도이며, <strong>차별성(고유성)</strong>이 캐스팅 가치의 핵심 지표입니다.
+          </div>
+          <button class="frame-next" data-next="5">다음 →</button>
+        </article>
+
+        <!-- Frame 5 — 감정 트리거 + CTA -->
+        <article class="frame frame-finale" data-frame="5">
+          <div class="frame-eyebrow">FRAME 05 · 결과</div>
+          <h2 class="frame-emotional" id="frame5Text">—</h2>
+          <div class="result-actions">
+            <button class="cta cta-secondary" id="btnDeepDive">
+              <span>더 깊이 분석 보기</span>
+            </button>
+            <button class="cta cta-share" id="btnShare">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>공유하기</span>
+            </button>
+            <button class="cta cta-tertiary" id="btnRestart">
+              다시 분석 →
+            </button>
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- ───────── SCREEN 3 — 깊은 분석 (idol-scout급) ───────── -->
+    <section class="screen screen-deep" id="screenDeep">
+      <header class="deep-header">
+        <button class="deep-back" id="btnDeepBack" aria-label="뒤로">←</button>
+        <h2 class="deep-title">100차원 깊은 분석</h2>
+      </header>
+
+      <div class="deep-content">
+        <!-- Per-clip breakdown (aggregate 모드에서만 보임) -->
+        <section class="deep-section" id="perClipSection" hidden>
+          <h3 class="deep-section-title">클립별 분석 (per-clip 투명성)</h3>
+          <div class="per-clip-list" id="perClipList"></div>
+          <div class="per-clip-note">
+            stem 단위 결과는 어휘부분 vs 벨팅부분에 따라 흔들립니다.
+            위 화면의 aggregate(평균) 결과가 신뢰 가능한 판정값입니다 (Phase 5 검증).
+          </div>
+        </section>
+
+        <!-- 4축 상세 -->
+        <section class="deep-section">
+          <h3 class="deep-section-title">4축 정밀 점수</h3>
+          <div class="deep-axes" id="deepAxes"></div>
+        </section>
+
+        <!-- 9인 보컬리스트 거리 -->
+        <section class="deep-section">
+          <h3 class="deep-section-title">K-POP 보컬 9인 거리 매트릭스</h3>
+          <div class="deep-matrix" id="deepMatrix"></div>
+        </section>
+
+        <!-- 측정 지표 요약 -->
+        <section class="deep-section">
+          <h3 class="deep-section-title">원시 측정 지표</h3>
+          <div class="deep-measurements" id="deepMeasurements"></div>
+        </section>
+
+        <!-- 회사 헌법 -->
+        <section class="deep-section deep-constitution">
+          <h3 class="deep-section-title">분석 원칙 (회사 헌법)</h3>
+          <ul>
+            <li><strong>종합 점수 금지</strong> — 4축은 분리 측정, 백분위는 보조 표시</li>
+            <li><strong>OR 논리</strong> — 단일 차원 outlier만으로도 가치</li>
+            <li><strong>양쪽 꼬리</strong> — 초우월 + 초이질 동시 식별</li>
+            <li><strong>상위 0.05%</strong> — 2,000명 중 1명 임계값</li>
+          </ul>
+        </section>
+
+        <!-- JSON 다운로드 -->
+        <button class="cta cta-secondary" id="btnDownloadJson">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 4v12m-5-5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>전체 JSON 다운로드</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ───────── 모달 — 시스템 정보 ───────── -->
+    <div class="modal" id="infoModal" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-sheet">
+        <header class="modal-head">
+          <h3>VOCAL MBTI v1.0.0-mvp</h3>
+          <button class="modal-close" id="btnInfoClose" aria-label="닫기">×</button>
+        </header>
+        <div class="modal-body">
+          <p><strong>璞玉문화 v2 통합 보컬 MBTI 시스템</strong> — 4축 16타입 분류 + 100차원 outlier 탐지.</p>
+          <p>입력 1~2분 → 5프레임 결과. 깊은 분석은 옵션.</p>
+          <dl class="info-grid">
+            <dt>축 1</dt><dd>Brightness — Bright(B) ↔ Dark(D)</dd>
+            <dt>축 2</dt><dd>Weight — Warm(W) ↔ Dry(R)</dd>
+            <dt>축 3</dt><dd>Direction — Outward(O) ↔ Inward(I)</dd>
+            <dt>축 4</dt><dd>Style — Peak(P) ↔ Subtle(S)</dd>
+          </dl>
+          <p class="info-note">
+            마마무 4인 기준 — 솔라(BWOP), 휘인(BWIS), 화사(DWOP), 문별(BRIS).<br/>
+            확장 보컬리스트 — 태연, 아이유, 백예린, 권진아, 비비.
+          </p>
+          <div class="info-mode" id="infoMode">백엔드 모드: 확인 중…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───────── 토스트 알림 ───────── -->
+    <div class="toast" id="toast" hidden></div>
+
+    <!-- ───────── 오프라인 배너 (백엔드 연결 불가 시) ───────── -->
+    <div class="offline-banner" id="offlineBanner" hidden>
+      <span class="offline-dot"></span>
+      <span>백엔드 서버에 연결할 수 없습니다 — <code>python server.py</code> 실행 후 새로고침</span>
+    </div>
+
+  </main>
+
+  <!-- JS -->
+  <script src="/static/js/recorder.js" defer></script>
+  <script src="/static/js/frames.js" defer></script>
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>

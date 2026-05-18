@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="solaBg" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="55%" stop-color="#f4d35e"/>
+      <stop offset="100%" stop-color="#d99e2a"/>
+    </radialGradient>
+    <linearGradient id="solaRay" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.7"/>
+    </linearGradient>
+    <filter id="solaGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- 배경 원 -->
+  <circle cx="100" cy="100" r="100" fill="url(#solaBg)"/>
+
+  <!-- 광선들 (8방향) -->
+  <g filter="url(#solaGlow)" stroke="url(#solaRay)" stroke-width="3.5" stroke-linecap="round" fill="none">
+    <line x1="100" y1="22" x2="100" y2="44"/>
+    <line x1="100" y1="156" x2="100" y2="178"/>
+    <line x1="22" y1="100" x2="44" y2="100"/>
+    <line x1="156" y1="100" x2="178" y2="100"/>
+    <line x1="44.8" y1="44.8" x2="60" y2="60"/>
+    <line x1="140" y1="140" x2="155.2" y2="155.2"/>
+    <line x1="155.2" y1="44.8" x2="140" y2="60"/>
+    <line x1="60" y1="140" x2="44.8" y2="155.2"/>
+  </g>
+
+  <!-- 중앙 태양 -->
+  <circle cx="100" cy="100" r="32" fill="#ffffff" opacity="0.95" filter="url(#solaGlow)"/>
+  <circle cx="100" cy="100" r="22" fill="url(#solaBg)" opacity="0.4"/>
+
+  <!-- 이름 라벨 -->
+  <text x="100" y="194" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="700"
+        text-anchor="middle" fill="#fef9c3" opacity="0.95">SOLAR</text>
+</svg>

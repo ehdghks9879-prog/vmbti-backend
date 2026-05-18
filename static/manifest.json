@@ -1,0 +1,67 @@
+{
+  "name": "VOCAL MBTI · 보컬 4축 16타입 분석",
+  "short_name": "VOCAL MBTI",
+  "description": "1~2분 안에 당신의 보컬에서 가장 특별한 한 가지를 발견합니다. 璞玉문화 v2 통합 보컬 MBTI 시스템.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "theme_color": "#050509",
+  "background_color": "#050509",
+  "categories": ["music", "entertainment", "lifestyle"],
+  "icons": [
+    {
+      "src": "/static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/static/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/static/img/screenshot-home.svg",
+      "sizes": "1170x2532",
+      "type": "image/svg+xml",
+      "form_factor": "narrow",
+      "label": "홈 화면"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "바로 녹음",
+      "short_name": "녹음",
+      "description": "지금 바로 30초 보컬 녹음 분석",
+      "url": "/?action=record",
+      "icons": [{"src": "/static/icons/icon-192.png", "sizes": "192x192"}]
+    },
+    {
+      "name": "파일 업로드",
+      "short_name": "업로드",
+      "description": "음원 파일 분석",
+      "url": "/?action=upload",
+      "icons": [{"src": "/static/icons/icon-192.png", "sizes": "192x192"}]
+    }
+  ],
+  "prefer_related_applications": false
+}
